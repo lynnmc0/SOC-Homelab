@@ -58,11 +58,10 @@ The files are [query.json](query.json) (steps 1 and 2) and [trigger.json](trigge
 
 ## What went wrong first
 
-For my first test, I typed the wrong passwords at the VM's own login screen. Those failures showed up in Wazuh, but when I tried over SSH, nothing did.
-
-[FILL IN: what the problem turned out to be and how you fixed it]
-
-It also showed me a gap. This detection groups failures by source IP, and a login at the machine itself doesn't come from one. [CHECK: open one of those first findings and confirm `source.ip` is empty, then delete this note]
+After my first alert closed, it disappeared. I checked the settings and
+found that alert history was turned off, so closed alerts weren't being
+saved. I turned it on, ran the attack again, and confirmed the closed
+alert was kept.
 
 ## What it misses
 
