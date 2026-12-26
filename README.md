@@ -29,7 +29,7 @@ flowchart LR
 
 | # | Detection | MITRE ATT&CK | Triggers on | Tested |
 |---|---|---|---|---|
-| 1 | [SSH brute force](detections/01-ssh-brute-force/README.md) | T1110.001 | 8 or more failed login findings from one IP in 5 minutes | [FILL IN: date] |
+| 1 | [SSH brute force](detections/01-ssh-brute-force/README.md) | T1110.001 | 8 or more failed login findings from one IP in 5 minutes | 12/26/26 |
 
 **The most useful part so far:** my first test showed up in Wazuh, but I had typed the wrong passwords at the VM's own login screen instead of over SSH. That made me look at what the detection really depends on. It groups failures by source IP, so it isn't built to catch someone sitting at the machine. The full story is in the [detection write-up](detections/01-ssh-brute-force/README.md#what-went-wrong-first).
 
