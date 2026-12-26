@@ -1,0 +1,58 @@
+{
+    "size": 0,
+    "query": {
+        "bool": {
+            "filter": [
+                {
+                    "term": {
+                        "event.action": {
+                            "value": "authentication-failure",
+                            "boost": 1
+                        }
+                    }
+                },
+                {
+                    "range": {
+                        "@timestamp": {
+                            "from": "{{period_end}}||-5m",
+                            "to": "{{period_end}}",
+                            "include_lower": true,
+                            "include_upper": true,
+                            "format": "epoch_millis",
+                            "boost": 1
+                        }
+                    }
+                }
+            ],
+            "adjust_pure_negative": true,
+            "boost": 1
+        }
+    },
+    "aggregations": {
+        "by_source": {
+            "composite": {
+                "size": 10,
+                "sources": [
+                    {
+                        "agent": {
+                            "terms": {
+                                "field": "wazuh.agent.name",
+                                "missing_bucket": false,
+                                "order": "asc"
+                            }
+                        }
+                    },
+                    {
+                        "source_ip": {
+                            "terms": {
+                                "field": "source.ip",
+                                "missing_bucket": false,
+                                "order": "asc"
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}
