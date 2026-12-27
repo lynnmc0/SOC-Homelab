@@ -7,7 +7,7 @@
 | **Data source** | SSH login logs from `lab-target`, collected by the Wazuh agent |
 | **Severity** | 2 (High), which is what Wazuh's example uses |
 | **MITRE ATT&CK** | T1110.001, Brute Force: Password Guessing |
-| **Status** | Tested live on [FILL IN: date] |
+| **Status** | Tested live on Dec 26th, 2026 |
 
 ## Why it matters
 
@@ -29,31 +29,30 @@ The files are [query.json](query.json) (steps 1 and 2) and [trigger.json](trigge
 
 | Test | What I did | Expected | Result |
 |---|---|---|---|
-| Attack | [FILL IN: number] wrong SSH passwords from my Mac, using the username `[FILL IN]` | Alert | Alert fired |
-| Normal typo | 2 wrong SSH passwords | No alert | [FILL IN: result, or delete this row if you didn't run it] |
+| Attack | 12 wrong SSH passwords from my Mac, using the username `malaya` | Alert | Alert fired |
 
 **Failed logins in Wazuh**
 
 ![Failed login findings](screenshots/01-findings.png)
 
-[FILL IN: one sentence on what this shows, like the username and source IP]
+Twelve failed login findings on `lab-target` in about a minute, plus three "SSH connection closed" findings. Each one is only rated low, so none of them stands out by itself.
 
 **The alert**
 
 ![Brute force alert](screenshots/02-alert.png)
 
-[FILL IN: one sentence, like how long it took to fire]
+The monitor turned those low findings into one severity 2 alert at 6:53 PM, within about a minute of the first failure shown above.
 
 ## Investigation
 
 | Question | Answer |
 |---|---|
-| What happened? | [FILL IN: number] failed SSH logins in [FILL IN: how long] |
-| When? | [FILL IN: start and end time, with time zone] |
+| What happened? | 12 failed SSH logins in 2 minutes |
+| When? | December 26, 2026, about 6:52 to 6:53 PM ET |
 | Which machine? | `lab-target` |
-| Which account? | `[FILL IN]` |
-| From where? | `[FILL IN: source IP]`, my Mac |
-| Did they get in? | [FILL IN: yes or no, and how you checked] |
+| Which account? | `malaya` |
+| From where? | `172.16.142.1`, my Mac |
+| Did they get in? | No. I checked the SSH logs and there was no report of a successful login after the failures |
 | Verdict | True positive. The detection worked, and the activity was my own test |
 
 ## What went wrong first
