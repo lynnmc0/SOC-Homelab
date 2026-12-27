@@ -20,9 +20,9 @@ flowchart LR
 
 | Machine | Role | IP |
 |---|---|---|
-| Mac | Attacker and analyst | [FILL IN: usually ends in .1] |
-| `wazuh-server` | SIEM | [FILL IN] |
-| `lab-target` | Monitored machine | [FILL IN] |
+| Mac | Attacker and analyst | 172.16.142.1 |
+| `wazuh-server` | SIEM | 172.16.142.129 |
+| `lab-target` | Monitored machine | 172.16.142.130 |
 
 ## Why it's set up this way
 
